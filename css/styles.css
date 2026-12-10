@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mint Dentistry Pune — stylesheet
+   Mint Dentistry Pune - stylesheet
    Brand palette derived from the practice's existing site (teal-blue family)
    with a fresh-mint secondary that nods to the "Mint" name.
    Display face: Fraunces (loaded in the HTML head). Body: system sans.
@@ -12,10 +12,10 @@
   --brand-700:    #15688c;
   --brand-deep:   #083f55;   /* deep teal for dark bands / footer             */
   --brand-bright: #49aad4;   /* bright accent (from existing site)            */
-  --mint:         #15bd9c;   /* fresh secondary — ticks, success, WhatsApp    */
+  --mint:         #15bd9c;   /* fresh secondary - ticks, success, WhatsApp    */
   --mint-soft:    #e3f7f1;
-  --gold:         #c9a14a;   /* brand gold (from logo) — accent on light bg   */
-  --gold-bright:  #d6b568;   /* logo gold — accent on dark bg                 */
+  --gold:         #c9a14a;   /* brand gold (from logo) - accent on light bg   */
+  --gold-bright:  #d6b568;   /* logo gold - accent on dark bg                 */
   --gold-soft:    #f4ecd7;
 
   /* Neutrals */
@@ -108,7 +108,7 @@ h1,h2,h3,h4 {
 .section-head p { color: var(--muted); margin-top: .9rem; font-size: 1.08rem; }
 .section-head--center { margin-inline: auto; text-align: center; }
 
-/* Smile-arc divider — the recurring signature motif */
+/* Smile-arc divider - the recurring signature motif */
 .arc {
   width: 64px; height: 16px; margin-top: 1rem;
   border-radius: 0 0 64px 64px;
@@ -198,7 +198,7 @@ h1,h2,h3,h4 {
 .hero__trust b { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--brand); line-height: 1; }
 .hero__trust span { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
 
-/* Hero visual — composed card stack, no external images */
+/* Hero visual - composed card stack, no external images */
 .hero__art { position: relative; min-height: 468px; }
 .hero-card {
   position: absolute; background: #fff; border: 1px solid var(--line);
@@ -264,6 +264,7 @@ h1,h2,h3,h4 {
 .doc__meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
 .chip { font-size: .78rem; font-weight: 600; color: var(--muted); background: var(--cloud); border: 1px solid var(--line); padding: .28rem .65rem; border-radius: var(--pill); }
 .chip--exp { color: #0a7b66; background: var(--mint-soft); border-color: #c7efe4; }
+.doc__aim { margin-top: .6rem; font-size: .92rem; color: var(--ink); font-weight: 550; }
 .doc__quote { margin-top: .9rem; color: var(--muted); font-style: italic; border-left: 3px solid var(--mint); padding-left: .8rem; font-size: .96rem; }
 
 /* ---------- Services ---------- */
