@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mint Dentistry Pune — interactions
+   Mint Dentistry Pune - interactions
    Vanilla JS, no dependencies. Loaded with `defer`.
    ========================================================================== */
 (function () {
