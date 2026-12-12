@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Mint Dentistry Pune - cookie banner and footer policy links
+   Uses the existing design tokens from styles.css only.
+   ========================================================================== */
+
+/* ---------- Cookie banner ---------- */
+.consent {
+  position: fixed; z-index: 90; left: 50%; transform: translateX(-50%);
+  bottom: 1rem; width: min(680px, calc(100% - 2rem));
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+  padding: 1.1rem 1.2rem; display: flex; align-items: center; gap: 1rem 1.4rem; flex-wrap: wrap;
+}
+.consent[hidden] { display: none; }
+.consent__text { flex: 1 1 320px; font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.consent__text a { color: var(--brand); font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.consent__btns { display: flex; gap: .6rem; flex: 0 0 auto; }
+.consent__btns .btn { min-height: 46px; min-width: 112px; }
+
+@media (max-width: 760px) {
+  /* sit above the mobile action bar */
+  .consent { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .consent__btns { width: 100%; }
+  .consent__btns .btn { flex: 1 1 0; }
+}
+
+/* ---------- Footer policy links ---------- */
+.footer__legal { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; width: 100%; }
+.footer__legal a,
+.footer__legal button {
+  color: #93b8c6; font-size: .84rem; background: none; border: 0; padding: .35rem 0;
+  min-height: 44px; display: inline-flex; align-items: center; cursor: pointer;
+}
+.footer__legal a:hover,
+.footer__legal button:hover { color: #fff; }
