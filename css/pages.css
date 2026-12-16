@@ -83,3 +83,19 @@
   .lp-header .nav__cta { display: none; }
   .brand__logo[src$=".webp"] { height: 44px; }
 }
+
+/* ---------- Kids page photos ---------- */
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2.2rem; align-items: start; }
+.visit-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+.visit-photo img { display: block; width: 100%; height: auto; aspect-ratio: 770 / 907; object-fit: cover; }
+.visit-photo figcaption { padding: .8rem 1rem; font-size: .9rem; color: var(--muted); }
+.clinic-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 0 0 2.6rem; }
+.clinic-gallery .clinic-banner { margin: 0; }
+.clinic-gallery .clinic-banner img { height: auto; aspect-ratio: 3 / 2; }
+@media (max-width: 880px) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .visit-photo { width: min(320px, 100%); justify-self: center; }
+}
+@media (max-width: 640px) {
+  .clinic-gallery { grid-template-columns: 1fr; }
+}
