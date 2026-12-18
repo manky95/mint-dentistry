@@ -434,3 +434,16 @@ h1,h2,h3,h4 {
   .hero-card--rating { display: none; }
   .clinic__actions .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Clinic photo gallery (same height, widths follow each photo's shape) ---------- */
+.photo-gallery { display: flex; gap: 1.1rem; margin: 0 0 1.4rem; align-items: stretch; }
+.photo-gallery figure { margin: 0; flex: 1.5 1 0; min-width: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fff; }
+.photo-gallery .photo-gallery__tall { flex-grow: .85; }
+.photo-gallery img { display: block; width: 100%; height: auto; }
+.photo-gallery--end { margin-bottom: 0; }
+.photo-gallery__note { text-align: center; color: var(--muted); font-size: .95rem; margin: 0 0 2.2rem; }
+@media (max-width: 700px) {
+  .photo-gallery { flex-wrap: wrap; }
+  .photo-gallery figure { flex: 1 1 100%; }
+  .photo-gallery .photo-gallery__tall { flex: 0 0 min(280px, 72%); margin-inline: auto; }
+}
