@@ -1,7 +1,8 @@
 /* ==========================================================================
    Mint Dentistry Pune - click tracking and WhatsApp ref codes
-   - Pushes click_to_call and click_whatsapp to the dataLayer, only after
-     the visitor has accepted cookies.
+   - Pushes click_to_call and click_whatsapp to the dataLayer, unless the
+     visitor has opted out (see consent.js). Review consent setup with a
+     lawyer by April 2027.
    - Writes the WhatsApp ref code into links marked data-wa-msg.
      The code comes from ?ref= only if it is on the allow-list below;
      otherwise the page's own default (body data-ref-default) is used.

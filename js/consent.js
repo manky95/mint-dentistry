@@ -1,23 +1,61 @@
 /* ==========================================================================
-   Mint Dentistry Pune - cookie consent + Google Tag Manager loader
-   Google Consent Mode v2, "basic" set-up:
-   - every consent type starts as denied;
-   - Google Tag Manager is NOT loaded until the visitor clicks Accept;
+   Mint Dentistry Pune - cookie notice + Google Tag Manager loader
+   REVIEW CONSENT SETUP WITH A LAWYER BY APRIL 2027
+   (India's DPDP Rules on notice and consent come into force on 13 May 2027.)
+   This set-up was chosen by the clinic's doctors. It is not legal advice.
+
+   How it works (changed 19 December 2026):
+   - Visit statistics and Google Ads measurement run from the first page view.
+     analytics_storage, ad_storage and ad_user_data start as granted.
+     ad_personalization is DENIED AT ALL TIMES (no remarketing, no personalised ads).
+   - A short information notice offers "OK" and "Opt out".
+   - If a visitor opts out, every consent type is denied, Google cookies are
+     deleted, Google Tag Manager is not loaded, and the choice is remembered.
    - Call and WhatsApp links never depend on this script.
-   The choice is kept in localStorage ("mint_consent") for 12 months.
+   The notice choice is kept in localStorage ("mint_notice") for 12 months.
+   The old Accept and Decline banner stored "mint_consent": an old Decline is
+   honoured as an opt out; an old Accept sees the new notice once.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var GTM_ID = "GTM-NC72HP57";              /* replace with the real container ID */
-  var KEY = "mint_consent";
-  var MAX_AGE = 365 * 24 * 60 * 60 * 1000; /* 12 months, then ask again */
+  var GTM_ID = "GTM-NC72HP57";
+  var KEY = "mint_notice";
+  var OLD_KEY = "mint_consent";
+  var MAX_AGE = 365 * 24 * 60 * 60 * 1000; /* 12 months, then the notice shows again */
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
 
-  gtag("consent", "default", {
+  /* ---------- Stored choice ---------- */
+  function readJSON(k) {
+    try { return JSON.parse(window.localStorage.getItem(k)); } catch (e) { return null; }
+  }
+  function fresh(v) { return v && typeof v.t === "number" && Date.now() - v.t < MAX_AGE; }
+  function saveChoice(optOut, t) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ o: !!optOut, t: t || Date.now() }));
+      return true;
+    } catch (e) { return false; }   /* storage blocked: the choice lasts for this page view only */
+  }
+
+  var acknowledged = false;
+  var optedOut = false;
+  (function load() {
+    var v = readJSON(KEY);
+    var old = readJSON(OLD_KEY);
+    if (fresh(v) && typeof v.o === "boolean") {
+      acknowledged = true; optedOut = v.o;
+    } else if (fresh(old) && old.c === "denied") {
+      acknowledged = true; optedOut = true;          /* honour an old Decline */
+      saveChoice(true, old.t);
+    }
+    if (old) { try { window.localStorage.removeItem(OLD_KEY); } catch (e) {} }
+  })();
+
+  /* ---------- Consent Mode defaults, set before any tag loads ---------- */
+  gtag("consent", "default", optedOut ? {
     ad_storage: "denied",
     analytics_storage: "denied",
     ad_user_data: "denied",
@@ -25,19 +63,16 @@
     functionality_storage: "denied",
     personalization_storage: "denied",
     security_storage: "granted"
+  } : {
+    ad_storage: "granted",
+    analytics_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "denied",     /* never: no remarketing or personalised ads */
+    functionality_storage: "denied",
+    personalization_storage: "denied",
+    security_storage: "granted"
   });
   gtag("set", "ads_data_redaction", true);
-
-  function readChoice() {
-    try {
-      var v = JSON.parse(window.localStorage.getItem(KEY));
-      if (v && (v.c === "granted" || v.c === "denied") && Date.now() - v.t < MAX_AGE) return v.c;
-    } catch (e) { /* storage blocked: treat as no choice */ }
-    return null;
-  }
-  function saveChoice(c) {
-    try { window.localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {}
-  }
 
   var gtmLoaded = false;
   function loadGTM() {
@@ -48,16 +83,6 @@
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
     document.head.appendChild(s);
-  }
-
-  function grant() {
-    gtag("consent", "update", {
-      ad_storage: "granted",
-      analytics_storage: "granted",
-      ad_user_data: "granted",
-      ad_personalization: "denied"      /* never: no remarketing or personalised ads */
-    });
-    loadGTM();
   }
 
   function clearGoogleCookies() {
@@ -73,60 +98,73 @@
     });
   }
 
-  var current = readChoice();
-
+  /* tracking is on unless the visitor has opted out */
   window.mintConsent = {
-    granted: function () { return current === "granted"; }
+    granted: function () { return !optedOut; }
   };
 
-  /* ---------- Banner ---------- */
-  var banner;
-  function buildBanner() {
-    banner = document.createElement("div");
-    banner.className = "consent";
-    banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Cookie choice");
-    banner.innerHTML =
-      '<p class="consent__text">We use cookies for website analytics and to measure our Google ads, ' +
-      'only if you accept. Calls and WhatsApp work either way. ' +
-      '<a href="/cookie-policy/">Cookie Policy</a></p>' +
-      '<div class="consent__btns">' +
-      '<button type="button" class="btn btn--ghost" data-consent="denied">Decline</button>' +
-      '<button type="button" class="btn btn--primary" data-consent="granted">Accept</button>' +
-      "</div>";
-    banner.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-consent]");
-      if (!b) return;
-      choose(b.getAttribute("data-consent"));
-    });
-    document.body.appendChild(banner);
-  }
-  function showBanner() {
-    if (!banner) buildBanner();
-    banner.hidden = false;
-  }
-  function hideBanner() { if (banner) banner.hidden = true; }
+  if (!optedOut) loadGTM();
 
-  function choose(c) {
-    var wasGranted = current === "granted";
-    current = c;
-    saveChoice(c);
-    hideBanner();
-    if (c === "granted") {
-      grant();
-    } else {
+  /* ---------- Notice ---------- */
+  var notice;
+  function render() {
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "consent";
+      notice.setAttribute("role", "region");
+      notice.setAttribute("aria-label", "Cookie notice");
+      notice.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-act]");
+        if (!b) return;
+        act(b.getAttribute("data-act"));
+      });
+      document.body.appendChild(notice);
+    }
+    notice.innerHTML = optedOut
+      ? '<p class="consent__text">You have opted out of visit statistics and Google Ads measurement on this device. ' +
+        '<a href="/privacy-policy/">Privacy Policy</a></p>' +
+        '<div class="consent__btns">' +
+        '<button type="button" class="btn btn--primary" data-act="optin">Opt in again</button>' +
+        '<button type="button" class="consent__link" data-act="close">Close</button></div>'
+      : '<p class="consent__text">We use cookies for visit statistics and to measure whether Google Ads are working. ' +
+        '<a href="/privacy-policy/">Privacy Policy</a></p>' +
+        '<div class="consent__btns">' +
+        '<button type="button" class="btn btn--primary" data-act="ok">OK</button>' +
+        '<button type="button" class="consent__link" data-act="optout">Opt out</button></div>';
+    notice.hidden = false;
+  }
+  function hide() { if (notice) notice.hidden = true; }
+
+  function act(a) {
+    if (a === "ok") {
+      acknowledged = true;
+      saveChoice(false);
+      hide();
+    } else if (a === "close") {
+      hide();
+    } else if (a === "optout") {
+      optedOut = true;
+      acknowledged = true;
+      var stored = saveChoice(true);
       gtag("consent", "update", { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       clearGoogleCookies();
-      if (wasGranted && gtmLoaded) window.location.reload();   /* stop tags already running */
+      hide();
+      if (gtmLoaded && stored) window.location.reload();   /* stop tags that are already running */
+    } else if (a === "optin") {
+      optedOut = false;
+      acknowledged = true;
+      saveChoice(false);
+      gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" });
+      loadGTM();
+      hide();
     }
   }
 
   function init() {
-    if (current === "granted") grant();
-    if (!current) showBanner();
+    if (!acknowledged) render();
     document.addEventListener("click", function (e) {
       var s = e.target.closest("[data-cookie-settings]");
-      if (s) { e.preventDefault(); showBanner(); }
+      if (s) { e.preventDefault(); render(); }
     });
   }
 
