@@ -11,7 +11,7 @@
 (function () {
   "use strict";
 
-  var CODES = ["GADS-KOTH-KIDS", "GADS-KOTH-IMPL", "GADS-KOTH-BRAND", "WEB-KOTH"];
+  var CODES = ["GADS-KOTH-KIDS", "GADS-KOTH-IMPL", "GADS-KOTH-BRAND", "GADS-KOTH-GEN", "WEB-KOTH"];
   var body = document.body;
 
   function pageVariant() {
